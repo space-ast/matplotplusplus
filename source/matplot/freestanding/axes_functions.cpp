@@ -163,7 +163,7 @@ namespace matplot {
         float unit_y = y / norm;
         float unit_z = z / norm;
         float az = std::atan2(unit_x, -unit_y) * 180.f / static_cast<float>(pi);
-        float el = std::atan2(unit_z, sqrt(std::pow(unit_x, 2.f) + std::pow(unit_y, 2.f))) *
+        float el = std::atan2(unit_z, sqrt(unit_x * unit_x + unit_y * unit_y)) *
                    180.f / static_cast<float>(pi);
         view(ax, az, el);
         return std::make_pair(az, el);
