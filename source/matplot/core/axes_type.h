@@ -1790,22 +1790,27 @@ namespace matplot {
             return plot(to_vector_1d(y), line_spec);
         }
         template <class T1, class T2, class... Args>
-        auto plot(const IterableValues<T1> &x, const IterableValues<T2> &y,
-                  matplot::string_view line_spec, Args &&...args) -> decltype(plot(to_vector_1d(x), to_vector_1d(y), line_spec, std::forward<Args>(args)...)) {
+        typename std::conditional<sizeof...(Args) == 0, line_handle,
+                                  std::vector<line_handle>>::type
+        plot(const IterableValues<T1> &x, const IterableValues<T2> &y,
+             matplot::string_view line_spec, Args &&...args) {
             return plot(to_vector_1d(x), to_vector_1d(y), line_spec,
                         std::forward<Args>(args)...);
         }
 
         template <class T1, class T2, class T3, class... Args>
-        auto plot(const IterableValues<T1> &x, const IterableValues<T2> &y,
-                  const IterableValues<T3> &x2, Args &&...args) -> decltype(plot(to_vector_1d(x), to_vector_1d(y), to_vector_1d(x2), std::forward<Args>(args)...)) {
+        std::vector<line_handle>
+        plot(const IterableValues<T1> &x, const IterableValues<T2> &y,
+             const IterableValues<T3> &x2, Args &&...args) {
             return plot(to_vector_1d(x), to_vector_1d(y), to_vector_1d(x2),
                         std::forward<Args>(args)...);
         }
 
         template <class T1, class... Args>
-        auto plot(const IterableValues<T1> &y, matplot::string_view line_spec,
-                  Args &&...args) -> decltype(plot(to_vector_1d(y), line_spec, std::forward<Args>(args)...)) {
+        typename std::conditional<sizeof...(Args) == 0, line_handle,
+                                  std::vector<line_handle>>::type
+        plot(const IterableValues<T1> &y, matplot::string_view line_spec,
+             Args &&...args) {
             return plot(to_vector_1d(y), line_spec,
                         std::forward<Args>(args)...);
         }
@@ -1852,24 +1857,29 @@ namespace matplot {
                          line_spec);
         }
         template <class T1, class T2, class T3, class... Args>
-        auto plot3(const IterableValues<T1> &x, const IterableValues<T2> &y,
-                   const IterableValues<T3> &z, matplot::string_view line_spec,
-                   Args &&...args) -> decltype(plot3(to_vector_1d(x), to_vector_1d(y), to_vector_1d(z), line_spec, std::forward<Args>(args)...)) {
+        typename std::conditional<sizeof...(Args) == 0, line_handle,
+                                  std::vector<line_handle>>::type
+        plot3(const IterableValues<T1> &x, const IterableValues<T2> &y,
+              const IterableValues<T3> &z, matplot::string_view line_spec,
+              Args &&...args) {
             return plot3(to_vector_1d(x), to_vector_1d(y), to_vector_1d(z),
                          line_spec, std::forward<Args>(args)...);
         }
 
         template <class T1, class T2, class T3, class T4, class... Args>
-        auto plot3(const IterableValues<T1> &x, const IterableValues<T2> &y,
-                   const IterableValues<T3> &z, const IterableValues<T4> &x2,
-                   Args &&...args) -> decltype(plot3(to_vector_1d(x), to_vector_1d(y), to_vector_1d(z), to_vector_1d(x2), std::forward<Args>(args)...)) {
+        std::vector<line_handle>
+        plot3(const IterableValues<T1> &x, const IterableValues<T2> &y,
+              const IterableValues<T3> &z, const IterableValues<T4> &x2,
+              Args &&...args) {
             return plot3(to_vector_1d(x), to_vector_1d(y), to_vector_1d(z),
                          to_vector_1d(x2), std::forward<Args>(args)...);
         }
 
         template <class T1, class... Args>
-        auto plot3(const IterableValues<T1> &z, matplot::string_view line_spec,
-                   Args &&...args) -> decltype(plot3(to_vector_1d(z), line_spec, std::forward<Args>(args)...)) {
+        typename std::conditional<sizeof...(Args) == 0, line_handle,
+                                  std::vector<line_handle>>::type
+        plot3(const IterableValues<T1> &z, matplot::string_view line_spec,
+              Args &&...args) {
             return plot3(to_vector_1d(z), line_spec,
                          std::forward<Args>(args)...);
         }
@@ -1906,22 +1916,27 @@ namespace matplot {
             return stairs(to_vector_2d(Y), line_spec);
         }
         template <class T1, class T2, class... Args>
-        auto stairs(const IterableValues<T1> &x, const IterableValues<T2> &y,
-                    matplot::string_view line_spec, Args &&...args) -> decltype(stairs(to_vector_1d(x), to_vector_1d(y), line_spec, std::forward<Args>(args)...)) {
+        typename std::conditional<sizeof...(Args) == 0, stair_handle,
+                                  std::vector<stair_handle>>::type
+        stairs(const IterableValues<T1> &x, const IterableValues<T2> &y,
+               matplot::string_view line_spec, Args &&...args) {
             return stairs(to_vector_1d(x), to_vector_1d(y), line_spec,
                           std::forward<Args>(args)...);
         }
 
         template <class T1, class T2, class T3, class... Args>
-        auto stairs(const IterableValues<T1> &x, const IterableValues<T2> &y,
-                    const IterableValues<T3> &x2, Args &&...args) -> decltype(stairs(to_vector_1d(x), to_vector_1d(y), to_vector_1d(x2), std::forward<Args>(args)...)) {
+        std::vector<stair_handle>
+        stairs(const IterableValues<T1> &x, const IterableValues<T2> &y,
+               const IterableValues<T3> &x2, Args &&...args) {
             return stairs(to_vector_1d(x), to_vector_1d(y), to_vector_1d(x2),
                           std::forward<Args>(args)...);
         }
 
         template <class T1, class... Args>
-        auto stairs(const IterableValues<T1> &y, matplot::string_view line_spec,
-                    Args &&...args) -> decltype(stairs(to_vector_1d(y), line_spec, std::forward<Args>(args)...)) {
+        typename std::conditional<sizeof...(Args) == 0, stair_handle,
+                                  std::vector<stair_handle>>::type
+        stairs(const IterableValues<T1> &y, matplot::string_view line_spec,
+               Args &&...args) {
             return stairs(to_vector_1d(y), line_spec,
                           std::forward<Args>(args)...);
         }
