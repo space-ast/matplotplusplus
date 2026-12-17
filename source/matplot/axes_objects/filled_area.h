@@ -62,7 +62,7 @@ namespace matplot {
         std::vector<double> base_data_{0.};
         bool plot_base_line_{true};
 
-        color_array face_color_{0, 0, 0, 0};
+        color_array face_color_{{0, 0, 0, 0}};
         bool fill_user_color_{false};
     };
 

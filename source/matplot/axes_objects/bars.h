@@ -110,7 +110,7 @@ namespace matplot {
         // color and style
         std::vector<color_array> face_colors_{{0.4f, 0, 0, 0}};
         bool manual_face_color_{false};
-        color_array edge_color_{0, 0, 0, 0};
+        color_array edge_color_{{0, 0, 0, 0}};
         line_spec edge_style_{"-"};
         float line_width_{0.5};
         bool vertical_orientation_{true};

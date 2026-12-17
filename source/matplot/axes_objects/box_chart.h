@@ -133,7 +133,7 @@ namespace matplot {
         // color and style
         color_array face_color_{{0.4f, 0, 0, 0}};
         bool manual_face_color_{false};
-        color_array edge_color_{0, 0, 0, 0};
+        color_array edge_color_{{0, 0, 0, 0}};
         float edge_width_{0.5};
         line_spec::marker_style_t whisker_style_{
             line_spec::marker_style_t::circle};

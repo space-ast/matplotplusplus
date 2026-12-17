@@ -250,7 +250,7 @@ namespace matplot {
         float font_size_{-1};
         std::string font_{};
         std::string font_weight_{"normal"};
-        color_array font_color_{0, 0, 0, 0};
+        color_array font_color_{{0, 0, 0, 0}};
 
         /// True if visible
         bool visible_{true};

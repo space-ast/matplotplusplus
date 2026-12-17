@@ -301,12 +301,12 @@ namespace matplot {
         bool is_plotting_{false};
         std::string name_;
         std::string title_;
-        color_array title_color_{0, 0, 0, 0};
+        color_array title_color_{{0, 0, 0, 0}};
         float title_font_size_multiplier_{1.4f};
         size_t number_{1};
         bool number_title_{true};
         // ARGB
-        color_array color_{0., 0.94f, 0.94f, 0.94f};
+        color_array color_{{0., 0.94f, 0.94f, 0.94f}};
         bool custom_color_{false}; // was this color defined by the user
         std::string font_{"Helvetica"};
         float font_size_{10.};

@@ -108,7 +108,7 @@ namespace matplot {
         enum alignment alignment_ { alignment::automatic };
         std::string font_{"Helvetica"};
         float font_size_{10};
-        color_array color_{0, 0, 0, 0};
+        color_array color_{{0, 0, 0, 0}};
     };
 } // namespace matplot
 

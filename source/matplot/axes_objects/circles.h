@@ -114,7 +114,7 @@ namespace matplot {
         color_array face_color_;
         bool user_face_color_{false};
         float line_width_{2.};
-        color_array line_color_{0., 0., 0., 0.};
+        color_array line_color_{{0., 0., 0., 0.}};
 
         bool visible_{true};
     };

@@ -134,7 +134,7 @@ namespace matplot {
         // Positioning
         bool inside_{true};
         bool manual_position_{false};
-        std::array<float, 2> position_{0.0, 0.0};
+        std::array<float, 2> position_{{0.0, 0.0}};
         horizontal_alignment horizontal_location_{horizontal_alignment::right};
         vertical_alignment vertical_location_{vertical_alignment::top};
 
@@ -143,7 +143,7 @@ namespace matplot {
         float font_size_{11};
         std::string font_angle_{"normal"};
         std::string font_weight_{"bold"};
-        color_array text_color_{0., 0, 0, 0};
+        color_array text_color_{{0., 0, 0, 0}};
 
         // Style
         bool box_{true};

@@ -121,7 +121,7 @@ namespace matplot {
 
       private:
         // range
-        std::array<double, 2> limits_{0, 2};
+        std::array<double, 2> limits_{{0, 2}};
         bool limits_mode_auto_{true};
         bool reverse_{false};
         axis_scale scale_{axis_scale::linear};
@@ -137,7 +137,7 @@ namespace matplot {
         float tickangle_{0};
         std::vector<std::string> ticklabels_;
         bool ticklabels_mode_{true};
-        std::array<float, 4> color_{0, 0.15f, 0.15f, 0.15f};
+        std::array<float, 4> color_{{0, 0.15f, 0.15f, 0.15f}};
         float tick_length_{0.75};
 
         // minor tics
@@ -157,7 +157,7 @@ namespace matplot {
         std::string label_{""};
         std::string label_weight_{"normal"};
         float label_font_size_{11};
-        color_array label_color_{0, 0, 0, 0};
+        color_array label_color_{{0, 0, 0, 0}};
 
         bool is_timestamp_{false};
 
