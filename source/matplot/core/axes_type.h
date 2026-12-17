@@ -473,7 +473,7 @@ namespace matplot {
 
         void color(matplot::string_view c);
 
-        void color(const enum color &c);
+        void color(const matplot::color &c);
 
         const std::vector<color_array> &colororder() const;
 
@@ -1010,8 +1010,8 @@ namespace matplot {
         histogram_handle hist(const std::vector<double> &data,
                               histogram::binning_algorithm algorithm =
                                   histogram::binning_algorithm::automatic,
-                              enum histogram::normalization normalization_alg =
-                                  histogram::normalization::count);
+                              histogram::normalization_t normalization_alg =
+                                  histogram::normalization_t::count);
 
         /// Histogram - Fixed number of bins
         /// If n_bins = 0, automatic number of bins
@@ -1023,12 +1023,12 @@ namespace matplot {
 
         /// Histogram - Normalization algorithm
         histogram_handle hist(const std::vector<double> &data,
-                              enum histogram::normalization normalization_alg);
+                              histogram::normalization_t normalization_alg);
 
         /// Histogram - Categorical histogram from strings
         histogram_handle hist(const std::vector<std::string> &data,
-                              enum histogram::normalization normalization_alg =
-                                  histogram::normalization::count);
+                              histogram::normalization_t normalization_alg =
+                                  histogram::normalization_t::count);
 
         /// Core binscatter function for a given set of edges
         /// This function returns a generic axes_object_handle because
@@ -1037,35 +1037,35 @@ namespace matplot {
             const std::vector<double> &x, const std::vector<double> &y,
             const std::vector<double> &edges_x,
             const std::vector<double> &edges_y,
-            enum bin_scatter_style scatter_style = bin_scatter_style::automatic,
-            enum histogram::normalization normalization_alg =
-                histogram::normalization::count);
+            matplot::bin_scatter_style scatter_style = bin_scatter_style::automatic,
+            histogram::normalization_t normalization_alg =
+                histogram::normalization_t::count);
 
         /// Binscatter for a given algorithm
         axes_object_handle binscatter(
             const std::vector<double> &x, const std::vector<double> &y,
             histogram::binning_algorithm algorithm =
                 histogram::binning_algorithm::automatic,
-            enum bin_scatter_style scatter_style = bin_scatter_style::automatic,
-            enum histogram::normalization normalization_alg =
-                histogram::normalization::count);
+            matplot::bin_scatter_style scatter_style = bin_scatter_style::automatic,
+            histogram::normalization_t normalization_alg =
+                histogram::normalization_t::count);
 
         /// Binscatter for a given bin scatter style
         axes_object_handle
         binscatter(const std::vector<double> &x, const std::vector<double> &y,
-                   enum bin_scatter_style scatter_style,
+                   matplot::bin_scatter_style scatter_style,
                    histogram::binning_algorithm algorithm =
                        histogram::binning_algorithm::automatic,
-                   enum histogram::normalization normalization_alg =
-                       histogram::normalization::count);
+                   histogram::normalization_t normalization_alg =
+                       histogram::normalization_t::count);
 
         /// Binscatter for a given number of bins
         axes_object_handle binscatter(
             const std::vector<double> &x, const std::vector<double> &y,
             size_t nbins_x, size_t nbins_y,
-            enum bin_scatter_style scatter_style = bin_scatter_style::automatic,
-            enum histogram::normalization normalization_alg =
-                histogram::normalization::count);
+            matplot::bin_scatter_style scatter_style = bin_scatter_style::automatic,
+            histogram::normalization_t normalization_alg =
+                histogram::normalization_t::count);
 
         /// Create boxplot from vector 1d
         box_chart_handle boxplot(const std::vector<double> &data);
@@ -1988,8 +1988,8 @@ namespace matplot {
         histogram_handle hist(const IterableValues<T1> &data,
                               histogram::binning_algorithm algorithm =
                                   histogram::binning_algorithm::automatic,
-                              enum histogram::normalization normalization_alg =
-                                  histogram::normalization::count) {
+                              histogram::normalization_t normalization_alg =
+                                  histogram::normalization_t::count) {
             return hist(to_vector_1d(data), algorithm, normalization_alg);
         }
 
@@ -2006,7 +2006,7 @@ namespace matplot {
 
         template <class T1>
         histogram_handle hist(const IterableValues<T1> &data,
-                              enum histogram::normalization normalization_alg) {
+                              histogram::normalization_t normalization_alg) {
             return hist(to_vector_1d(data), normalization_alg);
         }
 
@@ -2015,9 +2015,9 @@ namespace matplot {
             const IterableValues<T1> &x, const IterableValues<T2> &y,
             const IterableValues<T3> &edges_x,
             const IterableValues<T4> &edges_y,
-            enum bin_scatter_style scatter_style = bin_scatter_style::automatic,
-            enum histogram::normalization normalization_alg =
-                histogram::normalization::count) {
+            matplot::bin_scatter_style scatter_style = bin_scatter_style::automatic,
+            histogram::normalization_t normalization_alg =
+                histogram::normalization_t::count) {
             return binscatter(to_vector_1d(x), to_vector_1d(y),
                               to_vector_1d(edges_x), to_vector_1d(edges_y),
                               scatter_style, normalization_alg);
@@ -2028,9 +2028,9 @@ namespace matplot {
             const IterableValues<T1> &x, const IterableValues<T2> &y,
             histogram::binning_algorithm algorithm =
                 histogram::binning_algorithm::automatic,
-            enum bin_scatter_style scatter_style = bin_scatter_style::automatic,
-            enum histogram::normalization normalization_alg =
-                histogram::normalization::count) {
+            matplot::bin_scatter_style scatter_style = bin_scatter_style::automatic,
+            histogram::normalization_t normalization_alg =
+                histogram::normalization_t::count) {
             return binscatter(to_vector_1d(x), to_vector_1d(y), algorithm,
                               scatter_style, normalization_alg);
         }
@@ -2038,11 +2038,11 @@ namespace matplot {
         template <class T1, class T2>
         axes_object_handle
         binscatter(const IterableValues<T1> &x, const IterableValues<T2> &y,
-                   enum bin_scatter_style scatter_style,
+                   matplot::bin_scatter_style scatter_style,
                    histogram::binning_algorithm algorithm =
                        histogram::binning_algorithm::automatic,
-                   enum histogram::normalization normalization_alg =
-                       histogram::normalization::count) {
+                   histogram::normalization_t normalization_alg =
+                       histogram::normalization_t::count) {
             return binscatter(to_vector_1d(x), to_vector_1d(y), scatter_style,
                               algorithm, normalization_alg);
         }
@@ -2051,9 +2051,9 @@ namespace matplot {
         axes_object_handle binscatter(
             const IterableValues<T1> &x, const IterableValues<T2> &y,
             size_t nbins_x, size_t nbins_y,
-            enum bin_scatter_style scatter_style = bin_scatter_style::automatic,
-            enum histogram::normalization normalization_alg =
-                histogram::normalization::count) {
+            matplot::bin_scatter_style scatter_style = bin_scatter_style::automatic,
+            histogram::normalization_t normalization_alg =
+                histogram::normalization_t::count) {
             return binscatter(to_vector_1d(x), to_vector_1d(y), nbins_x,
                               nbins_y, scatter_style, normalization_alg);
         }

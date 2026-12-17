@@ -198,7 +198,7 @@ namespace matplot {
         color(to_array(string_to_color(c)));
     }
 
-    void figure_type::color(const enum color &c) { color(to_array(c)); }
+    void figure_type::color(const matplot::color &c) { color(to_array(c)); }
 
     color_array figure_type::color() const { return color_; }
 

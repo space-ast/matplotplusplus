@@ -52,7 +52,7 @@ namespace matplot {
         double xmin() override;
         double ymax() override;
         double ymin() override;
-        enum axes_object::axes_category axes_category() override;
+        axes_object::axes_category_t axes_category() override;
 
       public /* useful functions for bars */:
         double x_minimum_difference();

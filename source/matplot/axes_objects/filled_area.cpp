@@ -46,7 +46,7 @@ namespace matplot {
         if (plot_base_line_ && line_spec_.has_line()) {
             // base line has no markers
             auto previous_marker = line_spec_.marker();
-            line_spec_.marker(line_spec::marker_style::none);
+            line_spec_.marker(line_spec::marker_style_t::none);
             res += ", " + line::plot_string();
             line_spec_.marker(previous_marker);
         }
@@ -135,9 +135,9 @@ namespace matplot {
         return ss.str();
     }
 
-    enum axes_object::axes_category filled_area::axes_category() {
+    axes_object::axes_category_t filled_area::axes_category() {
         // filled area is always 2d
-        return axes_object::axes_category::two_dimensional;
+        return axes_object::axes_category_t::two_dimensional;
     }
 
     bool filled_area::stacked() const { return stacked_; }

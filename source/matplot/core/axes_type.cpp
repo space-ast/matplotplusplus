@@ -1490,7 +1490,7 @@ namespace matplot {
 
     void axes_type::color(matplot::string_view c) { color(string_to_color(c)); }
 
-    void axes_type::color(const enum color &c) { color(to_array(c)); }
+    void axes_type::color(const matplot::color &c) { color(to_array(c)); }
 
     const std::vector<color_array> &axes_type::colororder() const {
         return colororder_;
@@ -2812,7 +2812,7 @@ namespace matplot {
     histogram_handle
     axes_type::hist(const std::vector<double> &data,
                     histogram::binning_algorithm algorithm,
-                    enum histogram::normalization normalization_alg) {
+                    histogram::normalization_t normalization_alg) {
         axes_silencer temp_silencer_{this};
         histogram_handle l = std::make_shared<class histogram>(
             this, data, algorithm, normalization_alg);
@@ -2844,7 +2844,7 @@ namespace matplot {
     /// Histogram - Normalization algorithm
     histogram_handle
     axes_type::hist(const std::vector<double> &data,
-                    enum histogram::normalization normalization_alg) {
+                    histogram::normalization_t normalization_alg) {
         axes_silencer temp_silencer_{this};
         return this->hist(data, histogram::binning_algorithm::automatic,
                           normalization_alg);
@@ -2853,7 +2853,7 @@ namespace matplot {
     /// Histogram - Categorical histogram from strings
     histogram_handle
     axes_type::hist(const std::vector<std::string> &data,
-                    enum histogram::normalization normalization_alg) {
+                    histogram::normalization_t normalization_alg) {
         axes_silencer temp_silencer_{this};
         std::map<std::string, double> category_indexes;
         std::vector<double> numeric_data;
@@ -2891,8 +2891,8 @@ namespace matplot {
     axes_object_handle axes_type::binscatter(
         const std::vector<double> &x, const std::vector<double> &y,
         const std::vector<double> &edges_x, const std::vector<double> &edges_y,
-        enum bin_scatter_style scatter_style,
-        enum histogram::normalization normalization_alg) {
+        matplot::bin_scatter_style scatter_style,
+        histogram::normalization_t normalization_alg) {
         axes_silencer temp_silencer_{this};
 
         // count data in each bin combination
@@ -2913,10 +2913,10 @@ namespace matplot {
         }
 
         // value stats
-        double sum_values = normalization_alg == histogram::normalization::count
+        double sum_values = normalization_alg == histogram::normalization_t::count
                                 ? x.size()
                                 : 0.;
-        if (normalization_alg != histogram::normalization::count) {
+        if (normalization_alg != histogram::normalization_t::count) {
             for (const auto &row : values) {
                 for (const auto &v : row) {
                     sum_values += v;
@@ -3046,8 +3046,8 @@ namespace matplot {
     axes_type::binscatter(const std::vector<double> &x,
                           const std::vector<double> &y,
                           histogram::binning_algorithm algorithm,
-                          enum bin_scatter_style scatter_style,
-                          enum histogram::normalization normalization_alg) {
+                          matplot::bin_scatter_style scatter_style,
+                          histogram::normalization_t normalization_alg) {
         auto ret1 = std::minmax_element(x.begin(), x.end());
         auto min_x = ret1.first;
         auto max_x = ret1.second;
@@ -3068,9 +3068,9 @@ namespace matplot {
     axes_object_handle
     axes_type::binscatter(const std::vector<double> &x,
                           const std::vector<double> &y,
-                          enum bin_scatter_style scatter_style,
+                          matplot::bin_scatter_style scatter_style,
                           histogram::binning_algorithm algorithm,
-                          enum histogram::normalization normalization_alg) {
+                          histogram::normalization_t normalization_alg) {
         return this->binscatter(x, y, algorithm, scatter_style,
                                 normalization_alg);
     }
@@ -3078,8 +3078,8 @@ namespace matplot {
     axes_object_handle
     axes_type::binscatter(const std::vector<double> &x,
                           const std::vector<double> &y, size_t nbins_x,
-                          size_t nbins_y, enum bin_scatter_style scatter_style,
-                          enum histogram::normalization normalization_alg) {
+                          size_t nbins_y, matplot::bin_scatter_style scatter_style,
+                          histogram::normalization_t normalization_alg) {
         auto ret1 = std::minmax_element(x.begin(), x.end());
         auto minx = ret1.first;
         auto maxx = ret1.second;
@@ -3434,11 +3434,11 @@ namespace matplot {
                                    const std::vector<double> &colors) {
         axes_silencer temp_silencer_{this};
         line_handle l = this->plot(x, y, "o");
-        if (l->line_spec().marker_style() == line_spec::marker_style::none) {
-            l->line_spec().marker_style(line_spec::marker_style::circle);
+        if (l->line_spec().marker_style() == line_spec::marker_style_t::none) {
+            l->line_spec().marker_style(line_spec::marker_style_t::circle);
             l->line_spec().marker_face(false);
         }
-        l->line_spec().line_style(line_spec::line_style::none);
+        l->line_spec().line_style(line_spec::line_style_t::none);
         if (!sizes.empty()) {
             l->marker_size(sizes);
         }
@@ -3467,11 +3467,11 @@ namespace matplot {
                                     matplot::string_view line_spec) {
         axes_silencer temp_silencer_{this};
         line_handle l = this->plot3(x, y, z, line_spec);
-        if (l->line_spec().marker_style() == line_spec::marker_style::none) {
-            l->line_spec().marker_style(line_spec::marker_style::circle);
+        if (l->line_spec().marker_style() == line_spec::marker_style_t::none) {
+            l->line_spec().marker_style(line_spec::marker_style_t::circle);
             l->line_spec().marker_face(false);
         }
-        l->line_spec().line_style(line_spec::line_style::none);
+        l->line_spec().line_style(line_spec::line_style_t::none);
         if (!sizes.empty()) {
             l->marker_size(sizes);
         }

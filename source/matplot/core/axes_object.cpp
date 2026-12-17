@@ -71,8 +71,8 @@ namespace matplot {
 
     double axes_object::zmax() { return +10; }
 
-    enum axes_object::axes_category axes_object::axes_category() {
-        return axes_category::two_dimensional;
+    axes_object::axes_category_t axes_object::axes_category() {
+        return axes_object::axes_category_t::two_dimensional;
     }
 
     bool axes_object::requires_colormap() { return true; }
@@ -82,20 +82,20 @@ namespace matplot {
     void axes_object::tag(matplot::string_view tag_name) { tag_ = tag_name; }
 
     bool axes_object::is_2d() {
-        return axes_category() == axes_category::two_dimensional;
+        return axes_category() == axes_object::axes_category_t::two_dimensional;
     }
 
     bool axes_object::is_3d() {
-        return axes_category() == axes_category::three_dimensional ||
-               axes_category() == axes_category::three_dimensional_map;
+        return axes_category() == axes_object::axes_category_t::three_dimensional ||
+               axes_category() == axes_object::axes_category_t::three_dimensional_map;
     }
 
     bool axes_object::is_3d_map() {
-        return axes_category() == axes_category::three_dimensional_map;
+        return axes_category() == axes_object::axes_category_t::three_dimensional_map;
     }
 
     bool axes_object::is_polar() {
-        return axes_category() == axes_category::polar;
+        return axes_category() == axes_object::axes_category_t::polar;
     }
 
     const std::string &axes_object::display_name() const {

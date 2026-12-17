@@ -80,16 +80,16 @@ namespace matplot {
             ss << " linewidth " << line_spec_.line_width();
 
             switch (line_spec_.line_style()) {
-            case line_spec::line_style::solid_line:
+            case line_spec::line_style_t::solid_line:
                 ss << " dashtype 1";
                 break;
-            case line_spec::line_style::dashed_line:
+            case line_spec::line_style_t::dashed_line:
                 ss << " dashtype '--'";
                 break;
-            case line_spec::line_style::dotted_line:
+            case line_spec::line_style_t::dotted_line:
                 ss << " dashtype '.'";
                 break;
-            case line_spec::line_style::dash_dot_line:
+            case line_spec::line_style_t::dash_dot_line:
                 ss << " dashtype '-.'";
                 break;
             default:
@@ -306,15 +306,15 @@ namespace matplot {
         }
     }
 
-    enum axes_object::axes_category vectors::axes_category() {
+    axes_object::axes_category_t vectors::axes_category() {
         if (z_data_.empty()) {
             if (!polar_) {
-                return axes_object::axes_category::two_dimensional;
+                return axes_object::axes_category_t::two_dimensional;
             } else {
-                return axes_object::axes_category::polar;
+                return axes_object::axes_category_t::polar;
             }
         } else {
-            return axes_object::axes_category::three_dimensional;
+            return axes_object::axes_category_t::three_dimensional;
         }
     }
 
@@ -384,11 +384,11 @@ namespace matplot {
         return *this;
     }
 
-    enum line_spec::marker_style vectors::marker_style() const {
+    line_spec::marker_style_t vectors::marker_style() const {
         return line_spec().marker();
     }
 
-    enum line_spec::marker_style vectors::marker() const {
+    line_spec::marker_style_t vectors::marker() const {
         return line_spec().marker();
     }
 

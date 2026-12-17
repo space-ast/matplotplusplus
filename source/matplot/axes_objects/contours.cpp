@@ -1251,8 +1251,8 @@ namespace matplot {
         return m;
     }
 
-    enum axes_object::axes_category contours::axes_category() {
-        return axes_object::axes_category::two_dimensional;
+    axes_object::axes_category_t contours::axes_category() {
+        return axes_object::axes_category_t::two_dimensional;
     }
 
     class contours &contours::line_style(matplot::string_view str) {

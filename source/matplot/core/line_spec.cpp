@@ -13,7 +13,7 @@ namespace matplot {
     line_spec::line_spec() = default;
 
     line_spec::line_spec(matplot::string_view expr)
-        : marker_style_(marker_style::none) {
+        : marker_style_(line_spec::marker_style_t::none) {
         parse_string(expr);
     }
 
@@ -24,79 +24,79 @@ namespace matplot {
             case '-':
                 if (chars_left != 1 && expr[expr_pos + 1] == '-') {
                     // "--"
-                    line_style_ = line_style::dashed_line;
+                    line_style_ = line_spec::line_style_t::dashed_line;
                     ++expr_pos;
                 } else if (chars_left != 1 && expr[expr_pos + 1] == '.') {
                     // "-."
-                    line_style_ = line_style::dash_dot_line;
+                    line_style_ = line_spec::line_style_t::dash_dot_line;
                     ++expr_pos;
                 } else {
-                    line_style_ = line_style::solid_line;
+                    line_style_ = line_spec::line_style_t::solid_line;
                 }
                 break;
             case ':':
-                line_style_ = line_style::dotted_line;
+                line_style_ = line_spec::line_style_t::dotted_line;
                 break;
             case '+':
-                marker_style_ = marker_style::plus_sign;
+                marker_style_ = line_spec::marker_style_t::plus_sign;
                 break;
             case 'o':
-                marker_style_ = marker_style::circle;
+                marker_style_ = line_spec::marker_style_t::circle;
                 break;
             case '*':
-                marker_style_ = marker_style::asterisk;
+                marker_style_ = line_spec::marker_style_t::asterisk;
                 break;
             case '.':
-                marker_style_ = marker_style::point;
+                marker_style_ = line_spec::marker_style_t::point;
                 break;
             case 'x':
-                marker_style_ = marker_style::cross;
+                marker_style_ = line_spec::marker_style_t::cross;
                 break;
             case 's':
-                marker_style_ = marker_style::square;
+                marker_style_ = line_spec::marker_style_t::square;
                 if (expr.substr(expr_pos, 6) == "square") {
                     expr_pos += 5;
                 }
                 break;
             case 'd':
-                marker_style_ = marker_style::diamond;
+                marker_style_ = line_spec::marker_style_t::diamond;
                 if (expr.substr(expr_pos, 7) == "diamond") {
                     expr_pos += 6;
                 }
                 break;
             case '^':
-                marker_style_ = marker_style::upward_pointing_triangle;
+                marker_style_ = line_spec::marker_style_t::upward_pointing_triangle;
                 break;
             case 'V':
             case 'v':
-                marker_style_ = marker_style::downward_pointing_triangle;
+                marker_style_ = line_spec::marker_style_t::downward_pointing_triangle;
                 break;
             case '>':
-                marker_style_ = marker_style::custom;
+                marker_style_ = line_spec::marker_style_t::custom;
                 custom_marker_ = u8"▶";
                 break;
             case '<':
-                marker_style_ = marker_style::custom;
+                marker_style_ = line_spec::marker_style_t::custom;
                 custom_marker_ = u8"◀";
                 break;
             case 'p':
-                marker_style_ = marker_style::pentagram;
+                marker_style_ = line_spec::marker_style_t::pentagram;
                 if (expr.substr(expr_pos, 9) == "pentagram") {
                     expr_pos += 8;
                 }
                 break;
             case 'h':
-                marker_style_ = marker_style::hexagram;
+                marker_style_ = line_spec::marker_style_t::hexagram;
                 if (expr.substr(expr_pos, 8) == "hexagram") {
                     expr_pos += 7;
                 }
                 break;
             case 'f':
                 marker_face_ = true;
-                if (marker_style_ == marker_style::none &&
-                    line_style_ == line_style::none) {
-                    marker_style_ = marker_style::circle;
-                    line_style_ = line_style::solid_line;
+                if (marker_style_ == line_spec::marker_style_t::none &&
+                    line_style_ == line_spec::line_style_t::none) {
+                    marker_style_ = line_spec::marker_style_t::circle;
+                    line_style_ = line_spec::line_style_t::solid_line;
                 }
                 if (expr.substr(expr_pos, 6) == "filled") {
                     expr_pos += 5;
@@ -120,7 +120,7 @@ namespace matplot {
             }
         }
         if (!has_line() && !has_non_custom_marker()) {
-            line_style_ = line_style::solid_line;
+            line_style_ = line_spec::line_style_t::solid_line;
         }
     }
 
@@ -161,16 +161,16 @@ namespace matplot {
             sty == style_to_plot::plot_line_only;
         if (is_plotting_line) {
             switch (line_style_) {
-            case line_style::solid_line:
+            case line_spec::line_style_t::solid_line:
                 res += " dashtype 1";
                 break;
-            case line_style::dashed_line:
+            case line_spec::line_style_t::dashed_line:
                 res += " dashtype '--'";
                 break;
-            case line_style::dotted_line:
+            case line_spec::line_style_t::dotted_line:
                 res += " dashtype '.'";
                 break;
-            case line_style::dash_dot_line:
+            case line_spec::line_style_t::dash_dot_line:
                 res += " dashtype '-.'";
                 break;
             default:
@@ -204,34 +204,34 @@ namespace matplot {
         }
 
         switch (marker_style_) {
-        case marker_style::plus_sign:
+        case line_spec::marker_style_t::plus_sign:
             res += marker_type_key + " 1";
             break;
-        case marker_style::circle:
+        case line_spec::marker_style_t::circle:
             res += marker_type_key + (!marker_face_ ? " 6" : " 7");
             break;
-        case marker_style::asterisk:
+        case line_spec::marker_style_t::asterisk:
             res += marker_type_key + " 3";
             break;
-        case marker_style::point:
+        case line_spec::marker_style_t::point:
             res += marker_type_key + " 7";
             break;
-        case marker_style::cross:
+        case line_spec::marker_style_t::cross:
             res += marker_type_key + " 2";
             break;
-        case marker_style::square:
+        case line_spec::marker_style_t::square:
             res += marker_type_key + (!marker_face_ ? " 4" : " 5");
             break;
-        case marker_style::diamond:
+        case line_spec::marker_style_t::diamond:
             res += marker_type_key + (!marker_face_ ? " 12" : " 13");
             break;
-        case marker_style::upward_pointing_triangle:
+        case line_spec::marker_style_t::upward_pointing_triangle:
             res += marker_type_key + (!marker_face_ ? " 8" : " 9");
             break;
-        case marker_style::downward_pointing_triangle:
+        case line_spec::marker_style_t::downward_pointing_triangle:
             res += marker_type_key + (!marker_face_ ? " 10" : " 11");
             break;
-        case marker_style::pentagram:
+        case line_spec::marker_style_t::pentagram:
             res += marker_type_key + (!marker_face_ ? " 14" : " 15");
             break;
         default:
@@ -249,11 +249,11 @@ namespace matplot {
                line_and_marker_are_the_same_color();
     }
 
-    bool line_spec::has_line() { return line_style_ != line_style::none; }
+    bool line_spec::has_line() { return line_style_ != line_spec::line_style_t::none; }
 
     bool line_spec::has_non_custom_marker() {
-        return marker_style_ != marker_style::none &&
-               marker_style_ != marker_style::custom;
+        return marker_style_ != line_spec::marker_style_t::none &&
+               marker_style_ != line_spec::marker_style_t::custom;
     }
 
     bool line_spec::has_marker_face() {
@@ -314,7 +314,7 @@ namespace matplot {
         color(to_array(string_to_color(c)));
     }
 
-    void line_spec::color(enum color c) { color(to_array(c)); }
+    void line_spec::color(matplot::color c) { color(to_array(c)); }
 
     void line_spec::alpha(float alpha) {
         color_[0] = alpha;
@@ -328,11 +328,11 @@ namespace matplot {
         touch();
     }
 
-    enum line_spec::line_style line_spec::line_style() const {
+    line_spec::line_style_t line_spec::line_style() const {
         return line_style_;
     }
 
-    void line_spec::line_style(enum line_spec::line_style line_style) {
+    void line_spec::line_style(line_spec::line_style_t line_style) {
         line_style_ = line_style;
         touch();
     }
@@ -344,11 +344,11 @@ namespace matplot {
         touch();
     }
 
-    enum line_spec::marker_style line_spec::marker_style() const {
+    line_spec::marker_style_t line_spec::marker_style() const {
         return marker_style_;
     }
 
-    void line_spec::marker_style(enum line_spec::marker_style marker_style) {
+    void line_spec::marker_style(line_spec::marker_style_t marker_style) {
         marker_style_ = marker_style;
         touch();
     }
@@ -356,52 +356,52 @@ namespace matplot {
     void line_spec::marker_style(matplot::string_view marker_style) {
         switch (marker_style[0]) {
         case '+':
-            marker_style_ = marker_style::plus_sign;
+            marker_style_ = line_spec::marker_style_t::plus_sign;
             break;
         case 'O':
         case 'o':
-            marker_style_ = marker_style::circle;
+            marker_style_ = line_spec::marker_style_t::circle;
             break;
         case '*':
-            marker_style_ = marker_style::asterisk;
+            marker_style_ = line_spec::marker_style_t::asterisk;
             break;
         case '.':
-            marker_style_ = marker_style::point;
+            marker_style_ = line_spec::marker_style_t::point;
             break;
         case 'X':
         case 'x':
-            marker_style_ = marker_style::cross;
+            marker_style_ = line_spec::marker_style_t::cross;
             break;
         case 'S':
         case 's':
-            marker_style_ = marker_style::square;
+            marker_style_ = line_spec::marker_style_t::square;
             break;
         case 'D':
         case 'd':
-            marker_style_ = marker_style::diamond;
+            marker_style_ = line_spec::marker_style_t::diamond;
             break;
         case '^':
-            marker_style_ = marker_style::upward_pointing_triangle;
+            marker_style_ = line_spec::marker_style_t::upward_pointing_triangle;
             break;
         case 'V':
         case 'v':
-            marker_style_ = marker_style::downward_pointing_triangle;
+            marker_style_ = line_spec::marker_style_t::downward_pointing_triangle;
             break;
         case '>':
-            marker_style_ = marker_style::custom;
+            marker_style_ = line_spec::marker_style_t::custom;
             custom_marker_ = "▶";
             break;
         case '<':
-            marker_style_ = marker_style::custom;
+            marker_style_ = line_spec::marker_style_t::custom;
             custom_marker_ = "◀";
             break;
         case 'P':
         case 'p':
-            marker_style_ = marker_style::pentagram;
+            marker_style_ = line_spec::marker_style_t::pentagram;
             break;
         case 'H':
         case 'h':
-            marker_style_ = marker_style::hexagram;
+            marker_style_ = line_spec::marker_style_t::hexagram;
             break;
         default:
             return;
@@ -409,7 +409,7 @@ namespace matplot {
         touch();
     }
 
-    enum line_spec::marker_style line_spec::marker() const {
+    line_spec::marker_style_t line_spec::marker() const {
         return marker_style();
     }
 
@@ -465,7 +465,7 @@ namespace matplot {
         touch();
     }
 
-    void line_spec::marker_color(enum color m) {
+    void line_spec::marker_color(matplot::color m) {
         marker_color_ = to_array(m);
         touch();
     }
@@ -503,7 +503,7 @@ namespace matplot {
         marker_face_color(to_array(color));
     }
 
-    void line_spec::marker_face_color(enum color c) {
+    void line_spec::marker_face_color(matplot::color c) {
         marker_face_color(to_array(c));
     }
 

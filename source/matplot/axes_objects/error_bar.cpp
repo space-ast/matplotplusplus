@@ -68,9 +68,9 @@ namespace matplot {
         return res;
     }
 
-    enum axes_object::axes_category error_bar::axes_category() {
+    axes_object::axes_category_t error_bar::axes_category() {
         // errorbar is always 2d
-        return axes_object::axes_category::two_dimensional;
+        return axes_object::axes_category_t::two_dimensional;
     }
 
     std::string error_bar::data_string() {

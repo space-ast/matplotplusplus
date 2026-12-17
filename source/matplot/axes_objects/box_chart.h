@@ -62,7 +62,7 @@ namespace matplot {
         // double xmin() override;
         // double ymax() override;
         // double ymin() override;
-        enum axes_object::axes_category axes_category() override;
+        axes_object::axes_category_t axes_category() override;
 
       public /* useful functions for box_charts */:
       public /* getters and setters */:
@@ -90,10 +90,10 @@ namespace matplot {
 
         class box_chart &edge_width(float edge_width);
 
-        enum line_spec::marker_style whisker_style() const;
+        line_spec::marker_style_t whisker_style() const;
 
         class box_chart &
-        whisker_style(enum line_spec::marker_style whisker_style);
+        whisker_style(line_spec::marker_style_t whisker_style);
 
         float whisker_size() const;
 
@@ -135,8 +135,8 @@ namespace matplot {
         bool manual_face_color_{false};
         color_array edge_color_{0, 0, 0, 0};
         float edge_width_{0.5};
-        enum line_spec::marker_style whisker_style_{
-            line_spec::marker_style::circle};
+        line_spec::marker_style_t whisker_style_{
+            line_spec::marker_style_t::circle};
         float whisker_size_{1.};
         bool whisker_face_{false};
         bool jitter_outliers_{false};

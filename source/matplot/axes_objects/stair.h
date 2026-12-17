@@ -27,6 +27,10 @@ namespace matplot {
             fill
         };
 
+        // Type alias for use in declarations where the member function named
+        // stair_style hides the nested enum type on older MSVC versions.
+        using stair_style_t = stair_style;
+
       public:
         explicit stair(class axes_type *parent);
         stair(class axes_type *parent, const std::vector<double> &y_data,
@@ -46,11 +50,11 @@ namespace matplot {
 
         std::string plot_string() override;
         //        std::string data_string() override;
-        enum axes_object::axes_category axes_category() override;
+        axes_object::axes_category_t axes_category() override;
 
       public /* methods for stair only */:
-        stair_style stair_style() const;
-        class stair &stair_style(enum stair_style stair_style);
+        stair::stair_style_t stair_style() const;
+        class stair &stair_style(stair::stair_style_t stair_style);
 
         bool fill() const;
         class stair &fill(bool fill);
@@ -59,7 +63,7 @@ namespace matplot {
         std::vector<line_spec::style_to_plot> styles_to_plot() override;
 
       protected:
-        enum stair_style stair_style_ { stair_style::trace_x_first };
+        stair::stair_style_t stair_style_ { stair::stair_style_t::trace_x_first };
         bool fill_{false};
     };
 

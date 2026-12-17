@@ -192,16 +192,16 @@ namespace matplot {
                 // ss << "    set linetype " << i + line_index + 1;
                 ss << "    set linetype " << i + 1;
                 switch (contour_line_spec_.line_style()) {
-                case line_spec::line_style::solid_line:
+                case line_spec::line_style_t::solid_line:
                     ss << " dashtype 1";
                     break;
-                case line_spec::line_style::dashed_line:
+                case line_spec::line_style_t::dashed_line:
                     ss << " dashtype '--'";
                     break;
-                case line_spec::line_style::dotted_line:
+                case line_spec::line_style_t::dotted_line:
                     ss << " dashtype '.'";
                     break;
-                case line_spec::line_style::dash_dot_line:
+                case line_spec::line_style_t::dash_dot_line:
                     ss << " dashtype '-.'";
                     break;
                 default:
@@ -587,11 +587,11 @@ namespace matplot {
         return m;
     }
 
-    enum axes_object::axes_category surface::axes_category() {
+    axes_object::axes_category_t surface::axes_category() {
         if (!surface_in_2d_) {
-            return axes_object::axes_category::three_dimensional;
+            return axes_object::axes_category_t::three_dimensional;
         } else {
-            return axes_object::axes_category::three_dimensional_map;
+            return axes_object::axes_category_t::three_dimensional_map;
         }
     }
 

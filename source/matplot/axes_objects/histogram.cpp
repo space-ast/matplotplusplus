@@ -19,7 +19,7 @@ namespace matplot {
 
     histogram::histogram(class axes_type *parent,
                          const std::vector<double> &data, size_t n_bins,
-                         enum histogram::normalization normalization_alg)
+                         histogram::normalization_t normalization_alg)
         : axes_object(parent), data_(data), num_bins_(n_bins),
           binning_mode_{binning_mode_type::use_fixed_num_bins},
           normalization_{normalization_alg} {
@@ -31,7 +31,7 @@ namespace matplot {
     histogram::histogram(class axes_type *parent,
                          const std::vector<double> &data,
                          const std::vector<double> &edges,
-                         enum histogram::normalization normalization_alg)
+                         histogram::normalization_t normalization_alg)
         : axes_object(parent), data_(data),
           bin_edges_(edges), binning_mode_{binning_mode_type::use_fixed_edges},
           normalization_{normalization_alg} {
@@ -43,7 +43,7 @@ namespace matplot {
     histogram::histogram(class axes_type *parent,
                          const std::vector<double> &data,
                          binning_algorithm algorithm,
-                         enum histogram::normalization normalization_alg)
+                         histogram::normalization_t normalization_alg)
         : axes_object(parent), data_(data), algorithm_(algorithm),
           binning_mode_{binning_mode_type::use_algorithm},
           normalization_{normalization_alg} {
@@ -184,9 +184,9 @@ namespace matplot {
         }
     }
 
-    enum axes_object::axes_category histogram::axes_category() {
-        return !polar_ ? axes_object::axes_category::two_dimensional
-                       : axes_object::axes_category::polar;
+    axes_object::axes_category_t histogram::axes_category() {
+        return !polar_ ? axes_object::axes_category_t::two_dimensional
+                       : axes_object::axes_category_t::polar;
     }
 
     void histogram::maybe_update_face_color() {
@@ -547,39 +547,39 @@ namespace matplot {
     histogram::histogram_normalize(const std::vector<size_t> &bin_count,
                                    const std::vector<double> &bin_edges,
                                    size_t data_size,
-                                   enum normalization normalization_algorithm) {
+                                   histogram::normalization_t normalization_algorithm) {
         std::vector<double> values(bin_count.size());
         switch (normalization_algorithm) {
-        case normalization::count:
+        case histogram::normalization_t::count:
             for (size_t i = 0; i < bin_count.size(); ++i) {
                 values[i] = static_cast<double>(bin_count[i]);
             }
             break;
-        case normalization::count_density:
+        case histogram::normalization_t::count_density:
             for (size_t i = 0; i < bin_count.size(); ++i) {
                 const double bin_width_i = bin_edges[i + 1] - bin_edges[i];
                 values[i] = static_cast<double>(bin_count[i]) / bin_width_i;
             }
             break;
-        case normalization::cummulative_count:
+        case histogram::normalization_t::cummulative_count:
             values[0] = static_cast<double>(bin_count[0]);
             for (size_t i = 1; i < bin_count.size(); ++i) {
                 values[i] = bin_count[i] + values[i - 1];
             }
             break;
-        case normalization::probability:
+        case histogram::normalization_t::probability:
             for (size_t i = 0; i < bin_count.size(); ++i) {
                 values[i] = static_cast<double>(bin_count[i]) / data_size;
             }
             break;
-        case normalization::pdf:
+        case histogram::normalization_t::pdf:
             for (size_t i = 0; i < bin_count.size(); ++i) {
                 const double bin_width_i = bin_edges[i + 1] - bin_edges[i];
                 values[i] = static_cast<double>(bin_count[i]) /
                             (bin_width_i * data_size);
             }
             break;
-        case normalization::cdf:
+        case histogram::normalization_t::cdf:
             double sum = 0.0;
             for (size_t i = 1; i < bin_count.size(); ++i) {
                 sum += bin_count[i];
@@ -687,12 +687,12 @@ namespace matplot {
         return *this;
     }
 
-    enum histogram::normalization histogram::normalization() const {
+    histogram::normalization_t histogram::normalization() const {
         return normalization_;
     }
 
     class histogram &
-    histogram::normalization(enum histogram::normalization normalization) {
+    histogram::normalization(histogram::normalization_t normalization) {
         if (normalization != normalization_) {
             normalization_ = normalization;
             values_.clear();

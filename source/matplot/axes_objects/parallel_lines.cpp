@@ -109,7 +109,7 @@ namespace matplot {
     void parallel_lines::maybe_update_line_spec() {
         // parallel coordinates work with lines only
         if (!line_spec_.has_line()) {
-            line_spec_.line_style(line_spec::line_style::solid_line);
+            line_spec_.line_style(line_spec::line_style_t::solid_line);
         }
         if (!line_colors_.empty()) {
             // already have colors from somewhere else
@@ -259,8 +259,8 @@ namespace matplot {
 
     std::string parallel_lines::unset_variables_string() { return ""; }
 
-    enum axes_object::axes_category parallel_lines::axes_category() {
-        return axes_object::axes_category::two_dimensional;
+    axes_object::axes_category_t parallel_lines::axes_category() {
+        return axes_object::axes_category_t::two_dimensional;
     }
 
     const line_spec &parallel_lines::line_spec() const { return line_spec_; }

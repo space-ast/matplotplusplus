@@ -345,15 +345,15 @@ namespace matplot {
         }
     }
 
-    enum axes_object::axes_category line::axes_category() {
+    axes_object::axes_category_t line::axes_category() {
         if (z_data_.empty()) {
             if (!polar_) {
-                return axes_object::axes_category::two_dimensional;
+                return axes_object::axes_category_t::two_dimensional;
             } else {
-                return axes_object::axes_category::polar;
+                return axes_object::axes_category_t::polar;
             }
         } else {
-            return axes_object::axes_category::three_dimensional;
+            return axes_object::axes_category_t::three_dimensional;
         }
     }
 
@@ -425,11 +425,11 @@ namespace matplot {
         return *this;
     }
 
-    enum line_spec::marker_style line::marker_style() const {
+    line_spec::marker_style_t line::marker_style() const {
         return line_spec().marker();
     }
 
-    enum line_spec::marker_style line::marker() const {
+    line_spec::marker_style_t line::marker() const {
         return line_spec().marker();
     }
 

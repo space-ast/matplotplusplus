@@ -60,11 +60,11 @@ namespace matplot {
         return axes_object::ymin();
     }
 
-    enum axes_object::axes_category string_function::axes_category() {
+    axes_object::axes_category_t string_function::axes_category() {
         if (polar_) {
-            return axes_object::axes_category::polar;
+            return axes_object::axes_category_t::polar;
         } else {
-            return axes_object::axes_category::two_dimensional;
+            return axes_object::axes_category_t::two_dimensional;
         }
     }
 

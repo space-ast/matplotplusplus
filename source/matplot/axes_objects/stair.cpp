@@ -48,19 +48,19 @@ namespace matplot {
             if (style == line_spec::style_to_plot::plot_line_only) {
                 // replace lines with steps, according to style
                 switch (stair_style_) {
-                case stair_style::trace_x_first:
+                case stair::stair_style_t::trace_x_first:
                     res += " '-' with steps " +
                            line_spec_.plot_string(style, false);
                     break;
-                case stair_style::trace_y_first:
+                case stair::stair_style_t::trace_y_first:
                     res += " '-' with fsteps " +
                            line_spec_.plot_string(style, false);
                     break;
-                case stair_style::histogram:
+                case stair::stair_style_t::histogram:
                     res += " '-' with histeps " +
                            line_spec_.plot_string(style, false);
                     break;
-                case stair_style::fill:
+                case stair::stair_style_t::fill:
                     res += " '-' with fillsteps fillstyle solid 0.25 fillcolor "
                            "\"" +
                            to_string(line_spec_.color()) + "\"";
@@ -77,14 +77,14 @@ namespace matplot {
         return res;
     }
 
-    enum axes_object::axes_category stair::axes_category() {
+    axes_object::axes_category_t stair::axes_category() {
         // always 2d
-        return axes_object::axes_category::two_dimensional;
+        return axes_object::axes_category_t::two_dimensional;
     }
 
-    enum stair::stair_style stair::stair_style() const { return stair_style_; }
+    stair::stair_style_t stair::stair_style() const { return stair_style_; }
 
-    class stair &stair::stair_style(enum stair::stair_style stair_style) {
+    class stair &stair::stair_style(stair::stair_style_t stair_style) {
         stair_style_ = stair_style;
         touch();
         return *this;

@@ -90,7 +90,7 @@ namespace matplot {
         double xmin() override;
         double ymax() override;
         double ymin() override;
-        enum axes_object::axes_category axes_category() override;
+        axes_object::axes_category_t axes_category() override;
 
       public /* getters and setters */:
         class vectors &line_style(matplot::string_view line_spec);
@@ -140,13 +140,13 @@ namespace matplot {
         float line_width() const;
         class vectors &line_width(float line_width);
 
-        enum line_spec::marker_style marker_style() const;
+        line_spec::marker_style_t marker_style() const;
         template <class T> vectors &marker_style(T marker_style) {
             line_spec_.marker_style(marker_style);
             return *this;
         }
 
-        enum line_spec::marker_style marker() const;
+        line_spec::marker_style_t marker() const;
         template <class T> vectors &marker(T marker) {
             line_spec_.marker(marker);
             return *this;

@@ -25,6 +25,10 @@ namespace matplot {
             polar
         };
 
+        // Type alias for use in declarations where the member function named
+        // axes_category hides the nested enum type on older MSVC versions.
+        using axes_category_t = axes_category;
+
       public:
         explicit axes_object(class axes_type *parent);
 
@@ -37,7 +41,7 @@ namespace matplot {
         virtual double ymin();
         virtual double zmax();
         virtual double zmin();
-        virtual axes_category axes_category();
+        virtual axes_category_t axes_category();
         virtual bool requires_colormap();
         virtual std::string tag();
         virtual void tag(matplot::string_view);

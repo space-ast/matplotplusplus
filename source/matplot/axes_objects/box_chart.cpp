@@ -42,34 +42,34 @@ namespace matplot {
                        num2str(whisker_size_);
             }
             switch (whisker_style_) {
-            case line_spec::marker_style::plus_sign:
+            case line_spec::marker_style_t::plus_sign:
                 res += " pointtype 1";
                 break;
-            case line_spec::marker_style::circle:
+            case line_spec::marker_style_t::circle:
                 res += (!whisker_face_ ? " pointtype 6" : " pointtype 7");
                 break;
-            case line_spec::marker_style::asterisk:
+            case line_spec::marker_style_t::asterisk:
                 res += " pointtype 3";
                 break;
-            case line_spec::marker_style::point:
+            case line_spec::marker_style_t::point:
                 res += " pointtype 7";
                 break;
-            case line_spec::marker_style::cross:
+            case line_spec::marker_style_t::cross:
                 res += " pointtype 2";
                 break;
-            case line_spec::marker_style::square:
+            case line_spec::marker_style_t::square:
                 res += (!whisker_face_ ? " pointtype 4" : " pointtype 5");
                 break;
-            case line_spec::marker_style::diamond:
+            case line_spec::marker_style_t::diamond:
                 res += (!whisker_face_ ? " pointtype 12" : " pointtype 13");
                 break;
-            case line_spec::marker_style::upward_pointing_triangle:
+            case line_spec::marker_style_t::upward_pointing_triangle:
                 res += (!whisker_face_ ? " pointtype 8" : " pointtype 9");
                 break;
-            case line_spec::marker_style::downward_pointing_triangle:
+            case line_spec::marker_style_t::downward_pointing_triangle:
                 res += (!whisker_face_ ? " pointtype 10" : " pointtype 11");
                 break;
-            case line_spec::marker_style::pentagram:
+            case line_spec::marker_style_t::pentagram:
                 res += (!whisker_face_ ? " pointtype 14" : " pointtype 15");
                 break;
             default:
@@ -146,8 +146,8 @@ namespace matplot {
 
     bool box_chart::requires_colormap() { return false; }
 
-    enum axes_object::axes_category box_chart::axes_category() {
-        return axes_object::axes_category::two_dimensional;
+    axes_object::axes_category_t box_chart::axes_category() {
+        return axes_object::axes_category_t::two_dimensional;
     }
 
     box_chart::box_style_option box_chart::box_style() const {
@@ -159,9 +159,9 @@ namespace matplot {
         if (box_style != box_style_) {
             box_style_ = box_style;
             if (box_style_ == box_style_option::outline) {
-                whisker_style_ = line_spec::marker_style::plus_sign;
+                whisker_style_ = line_spec::marker_style_t::plus_sign;
             } else {
-                whisker_style_ = line_spec::marker_style::circle;
+                whisker_style_ = line_spec::marker_style_t::circle;
             }
             touch();
         }
@@ -216,12 +216,12 @@ namespace matplot {
         return *this;
     }
 
-    enum line_spec::marker_style box_chart::whisker_style() const {
+    line_spec::marker_style_t box_chart::whisker_style() const {
         return whisker_style_;
     }
 
     class box_chart &
-    box_chart::whisker_style(enum line_spec::marker_style whisker_style) {
+    box_chart::whisker_style(line_spec::marker_style_t whisker_style) {
         whisker_style_ = whisker_style;
         touch();
         return *this;

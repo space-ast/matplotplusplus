@@ -65,13 +65,13 @@ namespace matplot {
         return line::ymax();
     }
 
-    enum axes_object::axes_category function_line::axes_category() {
+    axes_object::axes_category_t function_line::axes_category() {
         if (polar_) {
-            return axes_object::axes_category::polar;
+            return axes_object::axes_category_t::polar;
         } else if (!fn_z_) {
-            return axes_object::axes_category::two_dimensional;
+            return axes_object::axes_category_t::two_dimensional;
         } else {
-            return axes_object::axes_category::three_dimensional;
+            return axes_object::axes_category_t::three_dimensional;
         }
     }
 

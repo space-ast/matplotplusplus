@@ -181,8 +181,8 @@ namespace matplot {
         }
     }
 
-    enum axes_object::axes_category labels::axes_category() {
-        return axes_object::axes_category::two_dimensional;
+    axes_object::axes_category_t labels::axes_category() {
+        return axes_object::axes_category_t::two_dimensional;
     }
 
     bool labels::rectangles() const { return rectangles_; }

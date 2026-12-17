@@ -322,8 +322,8 @@ namespace matplot {
 
     double matrix::ymin() { return y_ - y_width() / 2; }
 
-    enum axes_object::axes_category matrix::axes_category() {
-        return axes_object::axes_category::two_dimensional;
+    axes_object::axes_category_t matrix::axes_category() {
+        return axes_object::axes_category_t::two_dimensional;
     }
 
     matplot::matrix::color_normalization matrix::normalization() const {

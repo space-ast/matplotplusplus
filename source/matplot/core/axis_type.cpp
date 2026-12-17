@@ -120,7 +120,7 @@ namespace matplot {
         return *this;
     }
 
-    class axis_type &axis_type::color(const enum color &c) {
+    class axis_type &axis_type::color(const matplot::color &c) {
         return color(to_array(c));
     }
 

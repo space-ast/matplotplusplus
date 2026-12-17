@@ -136,8 +136,8 @@ namespace matplot {
         }
     }
 
-    enum axes_object::axes_category circles::axes_category() {
-        return axes_object::axes_category::two_dimensional;
+    axes_object::axes_category_t circles::axes_category() {
+        return axes_object::axes_category_t::two_dimensional;
     }
 
     const std::vector<double> &circles::x() const { return x_; }

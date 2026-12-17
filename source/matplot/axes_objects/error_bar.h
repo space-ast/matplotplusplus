@@ -48,7 +48,7 @@ namespace matplot {
         std::string data_string() override;
         bool requires_colormap() override;
         std::string unset_variables_string() override;
-        enum axes_object::axes_category axes_category() override;
+        axes_object::axes_category_t axes_category() override;
 
       public /* methods for error_bar only */:
         const std::vector<double> &x_negative_delta() const;

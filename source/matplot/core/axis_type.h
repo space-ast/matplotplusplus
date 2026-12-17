@@ -48,7 +48,7 @@ namespace matplot {
         const color_array &color() const;
         class axis_type &color(const color_array &color);
         class axis_type &color(matplot::string_view color);
-        class axis_type &color(const enum color &color);
+        class axis_type &color(const matplot::color &color);
 
         const std::string &label() const;
         class axis_type &label(matplot::string_view label);

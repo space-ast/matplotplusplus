@@ -35,7 +35,7 @@ namespace matplot {
 
         std::string plot_string() override;
         std::string data_string() override;
-        enum axes_object::axes_category axes_category() override;
+        axes_object::axes_category_t axes_category() override;
 
       public /* methods for filled_area only */:
         bool stacked() const;

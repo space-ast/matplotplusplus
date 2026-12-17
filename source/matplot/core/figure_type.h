@@ -218,7 +218,7 @@ namespace matplot {
         void color(const color_array &c);
         void color(const std::array<float, 3> &c);
         void color(matplot::string_view c);
-        void color(const enum color &c);
+        void color(const matplot::color &c);
         color_array color() const;
 
         bool custom_color() const;

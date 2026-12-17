@@ -7,7 +7,9 @@
 #include <matplot/util/common.h>
 #include <matplot/util/popen.h>
 #include <iostream>
+#if __cplusplus >= 201703L
 #include <charconv>
+#endif
 #include <thread>
 #include <cstring>
 #include <cstdlib>

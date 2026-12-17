@@ -458,11 +458,11 @@ namespace matplot {
         return *ymin_it - 0.1 * (*ymax_it - *ymin_it);
     }
 
-    enum axes_object::axes_category network::axes_category() {
+    axes_object::axes_category_t network::axes_category() {
         if (z_data_.empty()) {
-            return axes_object::axes_category::two_dimensional;
+            return axes_object::axes_category_t::two_dimensional;
         } else {
-            return axes_object::axes_category::three_dimensional;
+            return axes_object::axes_category_t::three_dimensional;
         }
     }
 
@@ -532,11 +532,11 @@ namespace matplot {
         return *this;
     }
 
-    enum line_spec::marker_style network::marker_style() const {
+    line_spec::marker_style_t network::marker_style() const {
         return line_spec().marker();
     }
 
-    enum line_spec::marker_style network::marker() const {
+    line_spec::marker_style_t network::marker() const {
         return line_spec().marker();
     }
 

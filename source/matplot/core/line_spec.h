@@ -40,6 +40,11 @@ namespace matplot {
             custom, // https://stackoverflow.com/questions/16189187/gnuplot-using-custom-point-shapes-with-legend-entry
         };
 
+        // Type aliases avoid the name lookup ambiguity between these nested
+        // scoped enums and the member functions with the same names on MSVC.
+        using line_style_t = line_style;
+        using marker_style_t = marker_style;
+
         enum class style_to_plot {
             // plot line with markers together
             plot_line_and_marker,
@@ -102,21 +107,21 @@ namespace matplot {
         void color(const std::array<float, 4> &color);
         void color(std::initializer_list<float> color);
         void color(matplot::string_view color);
-        void color(enum color marker_color);
+        void color(matplot::color marker_color);
         void alpha(float alpha);
         MATPLOT_NODISCARD bool user_color() const;
         void user_color(bool user_color);
 
-        MATPLOT_NODISCARD line_style line_style() const;
-        void line_style(enum line_style line_style);
+        MATPLOT_NODISCARD line_style_t line_style() const;
+        void line_style(line_spec::line_style_t line_style);
 
         MATPLOT_NODISCARD float line_width() const;
         void line_width(float line_width);
 
-        MATPLOT_NODISCARD enum marker_style marker_style() const;
-        void marker_style(enum marker_style marker_style);
+        MATPLOT_NODISCARD line_spec::marker_style_t marker_style() const;
+        void marker_style(line_spec::marker_style_t marker_style);
         void marker_style(matplot::string_view marker_style);
-        MATPLOT_NODISCARD enum marker_style marker() const;
+        MATPLOT_NODISCARD line_spec::marker_style_t marker() const;
         template <class T> void marker(T marker) { marker_style(marker); }
 
         MATPLOT_NODISCARD const std::string &custom_marker() const;
@@ -131,7 +136,7 @@ namespace matplot {
         void marker_color(const std::array<float, 4> &color);
         void marker_color(std::initializer_list<float> color);
         void marker_color(matplot::string_view color);
-        void marker_color(enum color marker_color);
+        void marker_color(matplot::color marker_color);
         void marker_alpha(float alpha);
         bool marker_user_color() const;
         void marker_user_color(bool user_color);
@@ -142,7 +147,7 @@ namespace matplot {
         void marker_face_color(const std::array<float, 4> &color);
         void marker_face_color(std::initializer_list<float> color);
         void marker_face_color(matplot::string_view color);
-        void marker_face_color(enum color marker_face_color);
+        void marker_face_color(matplot::color marker_face_color);
         void marker_face_alpha(float alpha);
         bool marker_face_user_color() const;
         void marker_face_user_color(bool user_color);
@@ -162,11 +167,11 @@ namespace matplot {
         std::array<float, 4> color_{0, 0, 0.447f, 0.741f};
         // Did the user provide a color or is the color just a placeholder
         bool user_color_{false};
-        enum line_style line_style_ { line_style::none };
+        line_spec::line_style_t line_style_ { line_spec::line_style_t::none };
         float line_width_{0.5000};
 
         // Marker
-        enum marker_style marker_style_ { marker_style::none };
+        line_spec::marker_style_t marker_style_ { line_spec::marker_style_t::none };
         std::array<float, 4> marker_color_{0, 0, 0.447f, 0.741f};
         bool marker_user_color_{false};
         std::string custom_marker_{""};

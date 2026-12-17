@@ -194,8 +194,8 @@ namespace matplot {
         return std::min(min_min, 0.);
     }
 
-    enum axes_object::axes_category bars::axes_category() {
-        return axes_object::axes_category::two_dimensional;
+    axes_object::axes_category_t bars::axes_category() {
+        return axes_object::axes_category_t::two_dimensional;
     }
 
     void bars::maybe_update_face_colors() {

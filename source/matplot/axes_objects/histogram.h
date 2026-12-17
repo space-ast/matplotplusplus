@@ -42,20 +42,24 @@ namespace matplot {
             cdf  // value_i = sum_j=1^i count_j / size
         };
 
+        // Type alias for use in declarations where the member function named
+        // normalization hides the nested enum type on older MSVC versions.
+        using normalization_t = normalization;
+
       public:
         explicit histogram(class axes_type *parent);
         histogram(class axes_type *parent, const std::vector<double> &data,
                   size_t n_bins,
-                  enum histogram::normalization normalization_alg =
-                      histogram::normalization::count);
+                  histogram::normalization_t normalization_alg =
+                      histogram::normalization_t::count);
         histogram(class axes_type *parent, const std::vector<double> &data,
                   const std::vector<double> &edges,
-                  enum histogram::normalization normalization_alg =
-                      histogram::normalization::count);
+                  histogram::normalization_t normalization_alg =
+                      histogram::normalization_t::count);
         histogram(class axes_type *parent, const std::vector<double> &data,
                   binning_algorithm algorithm = binning_algorithm::automatic,
-                  histogram::normalization normalization_alg =
-                      histogram::normalization::count);
+                  histogram::normalization_t normalization_alg =
+                      histogram::normalization_t::count);
 
         /// If we receive an axes_handle, we can convert it to a raw
         /// pointer because there is no ownership involved here
@@ -77,7 +81,7 @@ namespace matplot {
         double xmin() override;
         double ymax() override;
         double ymin() override;
-        enum axes_object::axes_category axes_category() override;
+        axes_object::axes_category_t axes_category() override;
 
       public /* useful functions for histograms */:
         /// Increase number of bins
@@ -109,7 +113,7 @@ namespace matplot {
         histogram_normalize(const std::vector<size_t> &bin_count,
                             const std::vector<double> &bin_edges,
                             size_t data_size,
-                            enum normalization normalization_algorithm);
+                            histogram::normalization_t normalization_algorithm);
 
       public /* getters and setters */:
         const std::vector<double> &data() const;
@@ -139,8 +143,8 @@ namespace matplot {
         double bin_limits_max() const;
         class histogram &bin_limits_max(double bin_limits_max);
 
-        normalization normalization() const;
-        class histogram &normalization(enum normalization normalization);
+        histogram::normalization_t normalization() const;
+        class histogram &normalization(histogram::normalization_t normalization);
 
         const color_array &face_color() const;
         class histogram &face_color(const color_array &face_color);
@@ -249,7 +253,7 @@ namespace matplot {
         double bin_limits_max_;
 
         // normalization algorithm
-        enum normalization normalization_ { normalization::count };
+        histogram::normalization_t normalization_ { histogram::normalization_t::count };
 
         // color and style
         color_array face_color_{0.4f, 0, 0, 0};

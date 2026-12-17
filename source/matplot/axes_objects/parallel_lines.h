@@ -38,7 +38,7 @@ namespace matplot {
         std::string legend_string(matplot::string_view title) override;
         std::string data_string() override;
         std::string unset_variables_string() override;
-        enum axes_object::axes_category axes_category() override;
+        axes_object::axes_category_t axes_category() override;
 
       public /* getters and setters */:
         const matplot::line_spec &line_spec() const;
