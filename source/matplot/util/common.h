@@ -169,7 +169,7 @@ namespace matplot {
 
     constexpr double pi =
         3.141592653589793238462643383279502884197169399375105820974944592307816406286;
-    constexpr double NaN = std::numeric_limits<double>::quiet_NaN();
+    const double NaN = std::numeric_limits<double>::quiet_NaN();
 
     template <class T> std::vector<T> vectorize(const std::vector<T> &result) {
         return result;

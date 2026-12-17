@@ -2717,6 +2717,16 @@ namespace matplot {
         return obj;
     }
 
+    string_function_handle axes_type::fplot(const std::string &equation,
+                                            matplot::string_view line_spec) {
+        return this->fplot(matplot::string_view(equation), line_spec);
+    }
+
+    string_function_handle axes_type::fplot(const char *equation,
+                                            matplot::string_view line_spec) {
+        return this->fplot(matplot::string_view(equation), line_spec);
+    }
+
     std::vector<string_function_handle>
     axes_type::fplot(std::vector<std::string> equations,
                      std::vector<std::string> line_specs) {
@@ -4254,6 +4264,16 @@ namespace matplot {
         this->t_axis().tick_length(0);
 
         return obj;
+    }
+
+    string_function_handle axes_type::ezpolar(const std::string &equation,
+                                              matplot::string_view line_spec) {
+        return this->ezpolar(matplot::string_view(equation), line_spec);
+    }
+
+    string_function_handle axes_type::ezpolar(const char *equation,
+                                              matplot::string_view line_spec) {
+        return this->ezpolar(matplot::string_view(equation), line_spec);
     }
 
     std::vector<string_function_handle>

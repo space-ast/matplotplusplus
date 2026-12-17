@@ -381,7 +381,7 @@ namespace matplot{ namespace backend {
                 convert_to(patch, std::get<2>(version));
             }
             if (version == version_zero) // still unknown
-                version = {5, 2, 6}; // assume by convention
+                version = std::make_tuple(5, 2, 6); // assume by convention
         }
         return version;
     }

@@ -952,6 +952,14 @@ namespace matplot {
         string_function_handle fplot(matplot::string_view equation,
                                      matplot::string_view line_spec = "");
 
+        /// Exact-match overloads for string arguments, so an unconstrained
+        /// std::function conversion constructor (as in the VS2015 RTM STL)
+        /// cannot make these calls ambiguous with the function_type overloads.
+        string_function_handle fplot(const std::string &equation,
+                                     matplot::string_view line_spec = "");
+        string_function_handle fplot(const char *equation,
+                                     matplot::string_view line_spec = "");
+
         /// String function line plots
         std::vector<string_function_handle>
         fplot(std::vector<std::string> equations,
@@ -1267,6 +1275,11 @@ namespace matplot {
 
         /// Ezpolar - Plot function on polar plot
         string_function_handle ezpolar(matplot::string_view equation,
+                                       matplot::string_view line_spec = "");
+
+        string_function_handle ezpolar(const std::string &equation,
+                                       matplot::string_view line_spec = "");
+        string_function_handle ezpolar(const char *equation,
                                        matplot::string_view line_spec = "");
 
         std::vector<string_function_handle>
