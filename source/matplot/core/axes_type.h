@@ -1790,8 +1790,7 @@ namespace matplot {
             return plot(to_vector_1d(y), line_spec);
         }
         template <class T1, class T2, class... Args>
-        typename std::conditional<sizeof...(Args) == 0, line_handle,
-                                  std::vector<line_handle>>::type
+        std::vector<line_handle>
         plot(const IterableValues<T1> &x, const IterableValues<T2> &y,
              matplot::string_view line_spec, Args &&...args) {
             return plot(to_vector_1d(x), to_vector_1d(y), line_spec,
@@ -1807,8 +1806,7 @@ namespace matplot {
         }
 
         template <class T1, class... Args>
-        typename std::conditional<sizeof...(Args) == 0, line_handle,
-                                  std::vector<line_handle>>::type
+        std::vector<line_handle>
         plot(const IterableValues<T1> &y, matplot::string_view line_spec,
              Args &&...args) {
             return plot(to_vector_1d(y), line_spec,
@@ -1857,8 +1855,7 @@ namespace matplot {
                          line_spec);
         }
         template <class T1, class T2, class T3, class... Args>
-        typename std::conditional<sizeof...(Args) == 0, line_handle,
-                                  std::vector<line_handle>>::type
+        std::vector<line_handle>
         plot3(const IterableValues<T1> &x, const IterableValues<T2> &y,
               const IterableValues<T3> &z, matplot::string_view line_spec,
               Args &&...args) {
@@ -1875,14 +1872,6 @@ namespace matplot {
                          to_vector_1d(x2), std::forward<Args>(args)...);
         }
 
-        template <class T1, class... Args>
-        typename std::conditional<sizeof...(Args) == 0, line_handle,
-                                  std::vector<line_handle>>::type
-        plot3(const IterableValues<T1> &z, matplot::string_view line_spec,
-              Args &&...args) {
-            return plot3(to_vector_1d(z), line_spec,
-                         std::forward<Args>(args)...);
-        }
         template <class T1, class T2>
         stair_handle stairs(const IterableValues<T1> &x,
                             const IterableValues<T2> &y,
@@ -1916,8 +1905,7 @@ namespace matplot {
             return stairs(to_vector_2d(Y), line_spec);
         }
         template <class T1, class T2, class... Args>
-        typename std::conditional<sizeof...(Args) == 0, stair_handle,
-                                  std::vector<stair_handle>>::type
+        std::vector<stair_handle>
         stairs(const IterableValues<T1> &x, const IterableValues<T2> &y,
                matplot::string_view line_spec, Args &&...args) {
             return stairs(to_vector_1d(x), to_vector_1d(y), line_spec,
@@ -1933,8 +1921,7 @@ namespace matplot {
         }
 
         template <class T1, class... Args>
-        typename std::conditional<sizeof...(Args) == 0, stair_handle,
-                                  std::vector<stair_handle>>::type
+        std::vector<stair_handle>
         stairs(const IterableValues<T1> &y, matplot::string_view line_spec,
                Args &&...args) {
             return stairs(to_vector_1d(y), line_spec,
