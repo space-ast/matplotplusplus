@@ -5377,7 +5377,7 @@ namespace matplot {
 
         this->next_plot_replace(false);
         labels_handle l = std::make_shared<class labels>(this, x, y, texts);
-        l->alignment(labels::alignment::left);
+        l->alignment(labels::alignment_t::left);
         this->emplace_object(l);
 
         this->next_plot_replace(p2);
@@ -5440,7 +5440,7 @@ namespace matplot {
         auto t = this->text(x1, y1, str);
         double u = x2 - x1;
         if (u > 0) {
-            t->alignment(labels::alignment::right);
+            t->alignment(labels::alignment_t::right);
         }
         auto q = this->arrow(x1, y1, x2, y2);
 
@@ -5518,7 +5518,7 @@ namespace matplot {
 
         auto r = rectangle(x, y, w, h);
         auto t = text(x + w / 2, y + h / 2, str);
-        t->alignment(labels::alignment::center);
+        t->alignment(labels::alignment_t::center);
 
         this->next_plot_replace(p2);
         return std::make_pair(t, r);

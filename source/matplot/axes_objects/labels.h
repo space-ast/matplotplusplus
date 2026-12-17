@@ -19,6 +19,10 @@ namespace matplot {
       public:
         enum alignment { left, right, center, automatic };
 
+        // Type alias for use in declarations where the member function named
+        // alignment hides the nested enum type on older compilers.
+        using alignment_t = alignment;
+
       public:
         static constexpr double width_factor = 0.04;
         static constexpr double height_factor = 0.08;
@@ -105,7 +109,7 @@ namespace matplot {
         bool rectangles_{false};            // plot rectangles behind the words
         bool absolute_size_{true};          // reduce font size for
         bool visible_{true};
-        enum alignment alignment_ { alignment::automatic };
+        enum alignment alignment_ { alignment_t::automatic };
         std::string font_{"Helvetica"};
         float font_size_{10};
         color_array color_{{0, 0, 0, 0}};

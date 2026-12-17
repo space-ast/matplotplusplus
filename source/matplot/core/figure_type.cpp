@@ -640,7 +640,7 @@ namespace matplot {
 
         if (title_.empty()) {
             if (three_d_is_not_a_problem || force_background_anyway) {
-                if (to_array(color::white) != color_) {
+                if (to_array(matplot::color::white) != color_) {
                     run_command("set object 1 rectangle from screen 0,0 to "
                                 "screen 1,1 behind fillcolor rgb \"" +
                                 to_string(color_) +
@@ -653,7 +653,7 @@ namespace matplot {
     void figure_type::run_unset_window_color_command() {
         if (custom_color_ || children_.empty() || !children_[0]->is_3d() ||
             children_[0]->is_3d_map()) {
-            if (to_array(color::white) != color_) {
+            if (to_array(matplot::color::white) != color_) {
                 run_command("unset object 1");
             }
         }

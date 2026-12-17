@@ -43,13 +43,13 @@ namespace matplot {
     std::string labels::plot_string() {
         std::string res = " '-' with labels";
         switch (alignment_) {
-        case alignment::left:
+        case alignment_t::left:
             res += " left";
             break;
-        case alignment::right:
+        case alignment_t::right:
             res += " right";
             break;
-        case alignment::center:
+        case alignment_t::center:
             res += " center";
             break;
         default:
